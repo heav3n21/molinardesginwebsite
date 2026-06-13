@@ -1,0 +1,69 @@
+.section {
+  background: var(--slate);
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.headlineCol {
+  flex-shrink: 0;
+}
+
+.title {
+  color: var(--off-white);
+  margin-top: 0.75rem;
+}
+
+.title em {
+  color: var(--brass);
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.body {
+  font-size: 0.85rem;
+  line-height: 1.92;
+  color: rgba(247, 245, 241, 0.68);
+  max-width: 560px;
+}
+
+/* ── Credential badges ────────────────────────────────────────────────────────── */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.badge {
+  border: 1px solid rgba(201, 169, 110, 0.38);
+  padding: 0.38rem 0.9rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* ── Desktop: side-by-side ────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .inner {
+    flex-direction: row;
+    gap: 5rem;
+    align-items: flex-start;
+  }
+
+  .headlineCol {
+    flex: 0 0 300px;
+  }
+}

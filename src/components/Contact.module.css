@@ -1,0 +1,170 @@
+.section {
+  background: var(--off-white);
+  color: var(--charcoal);
+}
+
+/* Override global section-title color for light background */
+.section :global(.section-title) {
+  color: var(--charcoal);
+}
+
+.section :global(.section-eyebrow) {
+  color: var(--brass);
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────────────── */
+.grid {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* ── Contact info panel ───────────────────────────────────────────────────────── */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.infoLabel {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+
+.infoValue {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--charcoal);
+  line-height: 1.5;
+}
+
+.infoValue a {
+  color: var(--charcoal);
+  transition: color 0.2s ease;
+}
+
+.infoValue a:hover {
+  color: var(--brass);
+}
+
+.emailLink {
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  word-break: break-all;
+}
+
+/* ── Form ─────────────────────────────────────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+
+.input,
+.textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--light-gray);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.2s ease;
+  resize: none;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--brass);
+}
+
+.submit {
+  background: var(--charcoal);
+  color: var(--off-white);
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  transition: background 0.2s ease, color 0.2s ease;
+  margin-top: 0.5rem;
+  width: 100%;
+  border-radius: 0;
+}
+
+.submit:hover {
+  background: var(--brass);
+  color: var(--charcoal);
+}
+
+/* ── Toast ────────────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--brass);
+  color: var(--charcoal);
+  padding: 0.8rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  z-index: 999;
+  white-space: nowrap;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.toastVisible {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Desktop ──────────────────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .grid {
+    flex-direction: row;
+    gap: 5rem;
+    align-items: flex-start;
+  }
+
+  .info {
+    flex: 0 0 240px;
+  }
+}

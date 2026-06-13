@@ -1,0 +1,146 @@
+.hero {
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 1.5rem 4rem;
+  background: var(--charcoal);
+}
+
+/* ── Background radial glow ───────────────────────────────────────────────────── */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 70% 30%,
+    rgba(75, 91, 116, 0.22) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* ── Animated SVG rooflines ───────────────────────────────────────────────────── */
+.rooflineSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.drawLine {
+  stroke-dasharray: var(--dash-length, 1300);
+  stroke-dashoffset: var(--dash-length, 1300);
+  animation: drawLine 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Hero content ─────────────────────────────────────────────────────────────── */
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.8s forwards;
+}
+
+.headline {
+  font-size: clamp(3rem, 13vw, 7.5rem);
+  font-weight: 300;
+  line-height: 0.93;
+  letter-spacing: -0.02em;
+  color: var(--off-white);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 2s forwards;
+  margin-top: 1.25rem;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--brass);
+}
+
+.subtext {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.85;
+  color: rgba(247, 245, 241, 0.5);
+  max-width: 360px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 2.2s forwards;
+}
+
+.actions {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 2.4s forwards;
+}
+
+/* ── Scroll indicator ─────────────────────────────────────────────────────────── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 2.8s forwards;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, var(--brass), transparent);
+  animation: scrollPulse 2s ease-in-out infinite 3.2s;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.15); }
+}
+
+.scrollLabel {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 241, 0.35);
+  writing-mode: vertical-rl;
+}
+
+/* ── fadeUp (shared animation) ───────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Desktop ──────────────────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .hero {
+    padding: 0 4rem 6rem;
+  }
+  .scrollIndicator {
+    right: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero {
+    padding: 0 6rem 7rem;
+  }
+}

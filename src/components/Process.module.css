@@ -1,0 +1,74 @@
+.section {
+  background: #111111;
+}
+
+.steps {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(247, 245, 241, 0.08);
+}
+
+.step:last-child {
+  border-bottom: 1px solid rgba(247, 245, 241, 0.08);
+}
+
+.numeral {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--brass);
+  min-width: 28px;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--off-white);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.description {
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: rgba(247, 245, 241, 0.45);
+}
+
+/* ── Desktop: 2-column grid ──────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step {
+    padding: 2.5rem 2rem 2.5rem 0;
+    border-top: 1px solid rgba(247, 245, 241, 0.08);
+    border-right: 1px solid rgba(247, 245, 241, 0.08);
+    border-bottom: none;
+  }
+
+  /* Right column: no right border */
+  .step:nth-child(even) {
+    padding-left: 2rem;
+    border-right: none;
+  }
+
+  /* Bottom row: add bottom border */
+  .step:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(247, 245, 241, 0.08);
+  }
+}
